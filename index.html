@@ -476,6 +476,72 @@
     padding-top: 6px;
   }
 
+
+  /* PROJECT FILTERS */
+  .project-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(201,112,122,0.3);
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--rose-dark); color: white; border-color: var(--rose-dark); }
+  .project-card.hidden { display: none; }
+
+  /* FEATURED PROJECT */
+  .project-card.featured {
+    grid-template-columns: 80px 1fr;
+    background: white;
+    border: 1px solid rgba(201,112,122,0.25);
+    box-shadow: 0 12px 48px rgba(201,112,122,0.08);
+  }
+  .featured-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .project-meta { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .pipeline {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin: 4px 0 18px;
+    font-size: 12px; color: var(--ink-muted);
+  }
+  .pipeline span.step { padding: 6px 12px; border-radius: 10px; background: var(--cream); border: 1px solid rgba(201,112,122,0.2); }
+  .pipeline span.arrow { color: var(--rose-dark); }
+  .metrics-wrap { overflow-x: auto; margin-bottom: 18px; }
+  .metrics-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  .metrics-table th, .metrics-table td { padding: 10px 12px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .metrics-table th:first-child, .metrics-table td:first-child { text-align: left; }
+  .metrics-table th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+  .metrics-table tr.proposed td { background: var(--rose-light); color: var(--rose-dark); font-weight: 600; }
+  .project-highlights { margin: 0 0 18px 18px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+  .project-highlights li { margin-bottom: 4px; }
+  .project-img { width: 100%; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); margin-bottom: 18px; display: block; }
+  .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 30px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    border: 1px solid var(--rose-dark); color: var(--rose-dark);
+    transition: all 0.25s ease;
+  }
+  .project-link.primary { background: var(--rose-dark); color: white; }
+  .project-link:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,112,122,0.25); }
+
   /* EDUCATION */
   #education { background: var(--cream); }
   .edu-timeline { max-width: 800px; position: relative; padding-left: 40px; }
@@ -710,7 +776,7 @@
   @media (max-width: 640px) {
     .nav-links { display: none; }
     .skills-grid, .achievements-grid, .research-grid { grid-template-columns: 1fr; }
-    .project-card { grid-template-columns: 1fr; }
+    .project-card, .project-card.featured { grid-template-columns: 1fr; }
     .project-date { display: none; }
   }
 </style>
@@ -763,7 +829,7 @@
           <div class="stat-label">CGPA</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">3+</div>
+          <div class="stat-num">4+</div>
           <div class="stat-label">Projects</div>
         </div>
         <div class="stat-box">
@@ -771,7 +837,7 @@
           <div class="stat-label">Hackathons</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">2nd</div>
+          <div class="stat-num">3rd</div>
           <div class="stat-label">Year B.Tech</div>
         </div>
       </div>
@@ -780,6 +846,7 @@
         <span class="skill-tag">Machine Learning</span>
         <span class="skill-tag">Scikit-learn</span>
         <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">PyTorch</span>
         <span class="skill-tag">Data Analysis</span>
         <span class="skill-tag">GitHub</span>
       </div>
@@ -799,7 +866,7 @@
   <div class="about-grid">
     <div class="about-text reveal">
       <p>
-        I'm a <strong>second-year B.Tech student specializing in Artificial Intelligence</strong> at Pragati Engineering College, Kakinada. With a CGPA of 9.14, I'm consistently among the top performers in my program — but academic scores are only part of the story.
+        I'm a <strong>third-year B.Tech student specializing in Artificial Intelligence</strong> at Pragati Engineering College, Kakinada. With a CGPA of 9.14, I'm consistently among the top performers in my program — but academic scores are only part of the story.
       </p>
       <p>
         My real passion lies in building systems that learn from data. I've developed Python-based ML models for student performance prediction, contributed to national hackathons including the <strong>Smart India Hackathon</strong>, and actively explore how AI can reshape education and decision-making.
@@ -886,6 +953,10 @@
       <div class="skill-card-title">AI & Deep Learning</div>
       <div class="skill-pills">
         <span class="skill-pill highlight">Neural Networks</span>
+        <span class="skill-pill highlight">PyTorch</span>
+        <span class="skill-pill">Hugging Face Transformers</span>
+        <span class="skill-pill">Vision-Language Models (BLIP, CLIP)</span>
+        <span class="skill-pill">Computer Vision</span>
         <span class="skill-pill">Deep Learning</span>
         <span class="skill-pill">NLP Fundamentals</span>
         <span class="skill-pill">Predictive Modeling</span>
@@ -918,9 +989,61 @@
 <section id="projects">
   <div class="section-label reveal">Portfolio</div>
   <h2 class="section-heading reveal">Projects I've <em>built</em></h2>
+  <div class="project-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="dl">Deep Learning</button>
+    <button class="filter-btn" data-filter="ml">Machine Learning</button>
+    <button class="filter-btn" data-filter="hack">Hackathons</button>
+  </div>
   <div class="projects-list">
-    <div class="project-card reveal">
+    <div class="project-card featured reveal" data-cat="dl">
       <div class="project-num">01</div>
+      <div>
+        <span class="featured-badge">★ Featured Project</span>
+        <div class="project-title">Image Caption Generation using Vision-Language Models</div>
+        <div class="project-meta">Flickr8k benchmark &middot; 300 test images &middot; 4 models compared</div>
+        <div class="project-desc">
+          A reproducible benchmark of Vision-Language architectures for image captioning, with a proposed <strong>Two-Stage Generate-and-Verify pipeline</strong>. BLIP-Large generates five diverse candidate captions, then CLIP re-ranks them by true visual alignment to filter out hallucinated objects &mdash; no reference captions needed.
+        </div>
+        <div class="pipeline">
+          <span class="step">Input Image</span><span class="arrow">→</span>
+          <span class="step">BLIP-Large (beam search, K=5)</span><span class="arrow">→</span>
+          <span class="step">CLIP ViT-B/32 cosine scoring</span><span class="arrow">→</span>
+          <span class="step">Verified Caption</span>
+        </div>
+        <div class="metrics-wrap">
+          <table class="metrics-table">
+            <thead><tr><th>Model</th><th>BLEU-4</th><th>METEOR</th><th>ROUGE-L</th><th>CLIPScore</th></tr></thead>
+            <tbody>
+              <tr><td>ViT-GPT2 (baseline)</td><td>13.35</td><td>35.92</td><td>42.56</td><td>69.99</td></tr>
+              <tr><td>BLIP-Base (baseline)</td><td>22.56</td><td>37.43</td><td>48.09</td><td>69.48</td></tr>
+              <tr><td>BLIP-Large (no reranking)</td><td>18.36</td><td>47.22</td><td>46.05</td><td>72.11</td></tr>
+              <tr class="proposed"><td>BLIP-Large + CLIP Reranking (proposed)</td><td>19.96</td><td>47.50</td><td>47.40</td><td>75.04</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="project-highlights">
+          <li>Ablation shows CLIP reranking adds <strong>+2.93 CLIPScore</strong> and <strong>+1.60 BLEU-4</strong> over plain BLIP-Large for only ~43&nbsp;ms extra latency.</li>
+          <li><strong>+10.07 METEOR</strong> and <strong>+5.56 CLIPScore</strong> over BLIP-Base, showing richer, better-grounded descriptions.</li>
+          <li>Cross-platform code (auto-detects CUDA / Apple MPS / CPU) with a one-click Google Colab demo.</li>
+        </ul>
+        <img class="project-img" src="assets/caption_comparison_chart.png" alt="Bar chart comparing BLEU-4, METEOR, ROUGE-L and CLIPScore across the four captioning models" loading="lazy">
+        <div class="project-tags">
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">Hugging Face Transformers</span>
+          <span class="project-tag">BLIP</span>
+          <span class="project-tag">CLIP</span>
+          <span class="project-tag">Computer Vision</span>
+          <span class="project-tag">NLP</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link primary" href="https://github.com/YasaswiniGorrela/IMAGE_CAPTION_GENERATION" target="_blank" rel="noopener">⌥ View on GitHub</a>
+          <a class="project-link" href="https://colab.research.google.com/github/YasaswiniGorrela/IMAGE_CAPTION_GENERATION/blob/main/notebooks/image_caption_generation.ipynb" target="_blank" rel="noopener">▶ Open in Colab</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-cat="ml">
+      <div class="project-num">02</div>
       <div>
         <div class="project-title">Student Performance Prediction</div>
         <div class="project-desc">
@@ -937,8 +1060,8 @@
       <div class="project-date">Feb – Apr 2025</div>
     </div>
 
-    <div class="project-card reveal reveal-delay-1">
-      <div class="project-num">02</div>
+    <div class="project-card reveal reveal-delay-1" data-cat="hack">
+      <div class="project-num">03</div>
       <div>
         <div class="project-title">Smart Curriculum Activity & Attendance System</div>
         <div class="project-desc">
@@ -954,8 +1077,8 @@
       <div class="project-date">Sep – Oct 2025</div>
     </div>
 
-    <div class="project-card reveal reveal-delay-2">
-      <div class="project-num">03</div>
+    <div class="project-card reveal reveal-delay-2" data-cat="hack">
+      <div class="project-num">04</div>
       <div>
         <div class="project-title">Empower AI — GDG Code4Her Hackathon</div>
         <div class="project-desc">
@@ -1048,8 +1171,8 @@
       <div class="r-desc">Data-driven solutions for student performance analytics, smart campus management, and personalized learning recommendations.</div>
     </div>
     <div class="research-card reveal reveal-delay-3">
-      <div class="r-title">Deep Learning & Neural Networks</div>
-      <div class="r-desc">Foundational study and experimentation with neural architectures using TensorFlow and Keras for classification and pattern recognition tasks.</div>
+      <div class="r-title">Deep Learning & Vision-Language Models</div>
+      <div class="r-desc">Experimenting with neural architectures in TensorFlow, Keras and PyTorch, from classification to multimodal image-captioning pipelines that combine BLIP and CLIP.</div>
     </div>
   </div>
 </section>
@@ -1076,7 +1199,7 @@
           <div class="contact-link-icon">🌐</div>
           www.reallygreatsite.com
         </a>
-        <a href="https://github.com" class="contact-link" target="_blank">
+        <a href="https://github.com/YasaswiniGorrela" class="contact-link" target="_blank" rel="noopener">
           <div class="contact-link-icon">⌥</div>
           GitHub Profile
         </a>
@@ -1157,6 +1280,18 @@
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
     nav.style.padding = window.scrollY > 60 ? '12px 60px' : '20px 60px';
+  });
+
+  // Project filters
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+      });
+    });
   });
 </script>
 </body>
